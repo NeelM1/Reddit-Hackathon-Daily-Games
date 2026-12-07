@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "reddactle",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "splash.html",
+        "height": "regular"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "scope": "moderator",
+      "asUser": [
+        "SUBMIT_COMMENT"
+      ]
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/install",
+    "onAppUpgrade": "/internal/triggers/upgrade"
+  },
+  "forms": {
+    "schedulePuzzle": "/internal/forms/schedule",
+    "removePuzzle": "/internal/forms/remove",
+    "queuePuzzle": "/internal/forms/queue"
+  },
+  "scheduler": {
+    "tasks": {
+      "publish-starter": { "endpoint": "/internal/scheduler/publish-starter" },
+      "publish-next": { "endpoint": "/internal/scheduler/publish-next" }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create Reddactle post",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Schedule Reddactle puzzle",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/schedule"
+      },
+      {
+        "label": "Remove Reddactle puzzle",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/remove"
+      },
+      {
+        "label": "Queue Reddactle puzzle",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/queue"
+      },
+      {
+        "label": "Toggle 12-hour Reddactle posts",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/toggle-posting"
+      }
+    ]
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "npm run build"
+  },
+  "dev": {
+    "subreddit": "reddactle_dev"
+  }
+}

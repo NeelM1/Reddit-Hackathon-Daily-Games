@@ -1,0 +1,56 @@
+export type Subreddit = { name: string; category: string; memberTier: number };
+
+// Curated gameplay tiers in millions. These fixtures are approximate and are
+// intentionally stable across a puzzle's lifetime.
+const groups: ReadonlyArray<readonly [category: string, memberTier: number, names: string]> = [
+  ['Lifestyle / Stories', 40, 'AskReddit'],
+  ['Lifestyle / Stories', 18, 'AmItheAsshole mildlyinfuriating'],
+  ['Lifestyle / Stories', 5, 'CasualConversation LifeProTips Showerthoughts offmychest TrueOffMyChest relationship_advice relationships tifu'],
+  ['Lifestyle / Stories', 1, 'Advice Adulting BenignExistence DecidingToBeBetter InternetParents MomForAMinute noStupidQuestions petpeeves PointlessStories self selfimprovement SimpleLiving unpopularopinion YouShouldKnow'],
+  ['Learning / Science', 30, 'todayilearned science'],
+  ['Learning / Science', 18, 'dataisbeautiful explainlikeimfive'],
+  ['Learning / Science', 5, 'askscience space history AskHistorians coolguides'],
+  ['Learning / Science', 1, 'AcademicPsychology anthropology archaeology Astronomy biology chemistry ecology education geography geology linguistics math microbiology paleontology philosophy Physics statistics'],
+  ['Gaming', 40, 'gaming'],
+  ['Gaming', 10, 'Minecraft leagueoflegends'],
+  ['Gaming', 5, 'NintendoSwitch pcgaming pcmasterrace Pokemon PS5 Roblox StardewValley xbox'],
+  ['Gaming', 1, 'AnimalCrossing boardgames CitiesSkylines civ ClashRoyale CozyGamers DnD Eldenring Factorio FinalFantasy GameDeals Games gamedev Genshin_Impact HollowKnight IndieGaming KerbalSpaceProgram Overwatch RimWorld RocketLeague skyrim Steam Terraria truegaming Valheim Valorant Zelda'],
+  ['Tech / Programming', 18, 'technology'],
+  ['Tech / Programming', 5, 'Android apple buildapc gadgets programming'],
+  ['Tech / Programming', 1, 'arduino bash CommandLine cpp csharp cybersecurity dataengineering datascience docker emacs Excel freecodecamp frontend github golang HomeNetworking homelab iOSProgramming java javascript kubernetes learnprogramming linux linuxquestions MachineLearning MechanicalKeyboards neovim netsec opensource privacy Python raspberry_pi reactjs rust selfhosted Swift sysadmin typescript Unity3D vim web_design webdev'],
+  ['Entertainment', 40, 'movies'],
+  ['Entertainment', 30, 'Music'],
+  ['Entertainment', 10, 'anime television'],
+  ['Entertainment', 5, 'books comics Fantasy marvelstudios MovieDetails StarWars'],
+  ['Entertainment', 1, 'anime_irl audiobooks Broadway ClassicalMusic Criterion DoctorWho Documentaries film FilmClub GameOfThrones harrypotter hiphopheads indieheads Jazz KDRAMA Kpop Letterboxd lotr MovieSuggestions Musictheory Netflix popheads Screenwriting Seinfeld suggestmeabook TheSimpsons vinyl'],
+  ['Art / Design', 18, 'Art'],
+  ['Art / Design', 5, 'Design graphic_design itookapicture photography'],
+  ['Art / Design', 1, 'AnalogCommunity architecture AskPhotography blender calligraphy ceramics DesignCritiques drawing fountainpens Illustration InteriorDesign Lego learnart painting Photocritique typography UrbanSketchers watercolor'],
+  ['Nature / Animals', 40, 'aww'],
+  ['Nature / Animals', 10, 'cats'],
+  ['Nature / Animals', 5, 'AnimalsBeingDerps dogs NatureIsFuckingLit'],
+  ['Nature / Animals', 1, 'aquariums Beekeeping birding botany Chickens Corgi entomology gardening herpetology houseplants IndoorGarden mushrooms NativePlantGardening Ornithology parrots rabbits reptiles succulents whatsthisbug whatsthisplant WildlifePhotography'],
+  ['Food / Cooking', 18, 'food'],
+  ['Food / Cooking', 5, 'Baking Cooking EatCheapAndHealthy recipes'],
+  ['Food / Cooking', 1, 'AskBaking AskCulinary Breadit castiron Coffee fermentation KitchenConfidential MealPrepSunday pasta Pizza ramen Sandwiches SeriousEats smoking sousvide sourdough Tea vegan vegetarian'],
+  ['Sports / Outdoors', 10, 'nba soccer sports'],
+  ['Sports / Outdoors', 5, 'baseball bicycling formula1 nfl running'],
+  ['Sports / Outdoors', 1, 'Backcountry Backpacking camping CampingandHiking climbing Cricket cycling Fishing FlyFishing golf hiking hockey kayaking mountainbiking MTB olympics Pickleball rugbyunion skiing snowboarding swimming tennis trailrunning ultrarunning volleyball'],
+  ['Hobbies / DIY', 10, 'DIY'],
+  ['Hobbies / DIY', 5, 'crafts woodworking'],
+  ['Hobbies / DIY', 1, '3Dprinting leathercraft bookbinding crochet crossstitch EDC Fixit HandSew knitting modelmakers origami papercraft quilting sewing Solarpunk stainedglass visiblemending watchmaking Watches Weaving Whittling Yardwork'],
+  ['Travel / Places', 10, 'travel'],
+  ['Travel / Places', 5, 'CityPorn EarthPorn solotravel'],
+  ['Travel / Places', 1, 'Amtrak Austin berlin Boston chicago digitalnomad europetravel JapanTravel london MapPorn nyc onebag roadtrip SanFrancisco Seattle toronto transit UrbanPlanning'],
+  ['Money / Work', 18, 'personalfinance'],
+  ['Money / Work', 5, 'Entrepreneur financialindependence investing'],
+  ['Money / Work', 1, 'Accounting Bogleheads careerguidance Careers cscareerquestions Economics Frugal jobs resumes smallbusiness startups work'],
+  ['Humor / Internet', 40, 'funny memes'],
+  ['Humor / Internet', 18, 'pics'],
+  ['Humor / Internet', 5, 'facepalm interestingasfuck mildlyinteresting NotTheOnion oddlySatisfying'],
+  ['Humor / Internet', 1, 'accidentalrenaissance CleanMemes DadJokes ExplainTheJoke InternetIsBeautiful me_irl PerfectTiming ProgrammerHumor rareinsults therewasanattempt WholesomeMemes'],
+];
+
+export const subreddits: readonly Subreddit[] = groups
+  .flatMap(([category, memberTier, names]) => names.split(' ').map(name => ({ name, category, memberTier })))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.local/
+.devvit/
+.impeccable/*
+!.impeccable/design.json
