@@ -1,0 +1,284 @@
+@import 'tailwindcss';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-700.css';
+
+/*
+ * Unprompt: a drafting pad under a pen plotter. Archival paper with a dot grid, one sheet clamped to
+ * the bed with crop marks and a ruled margin, fountain-pen black for the target, vermilion for the
+ * ghost pen, sage for a match. Labels are plotter title-block text in mono.
+ */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --color-paper: #faf9f6;
+  --color-sheet: #fffefb;
+  --color-ink: #18181b;
+  --color-graphite: #52525b;
+  --color-pencil: #71717a;
+  --color-rule: #e4e4e7;
+  --color-dot: #d4d4d8;
+  --color-ghost: #e63946;
+  --color-match: #10b981;
+  --color-teal: #0d9488;
+  --color-amber: #d97706;
+  --color-slate: #64748b;
+  --color-cold: #b91c1c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The sheet clamped to the plotter bed. */
+.sheet {
+  background: var(--color-sheet);
+  border: 1px solid var(--color-rule);
+  box-shadow:
+    0 1px 0 rgba(24, 24, 27, 0.04),
+    0 8px 24px -16px rgba(24, 24, 27, 0.25);
+}
+
+/* Crop marks just outside each corner of the sheet. */
+.crop {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+.crop::before,
+.crop::after {
+  content: '';
+  position: absolute;
+  background: var(--color-pencil);
+}
+.crop::before {
+  width: 10px;
+  height: 1px;
+}
+.crop::after {
+  width: 1px;
+  height: 10px;
+}
+.crop.tl {
+  left: -14px;
+  top: -14px;
+}
+.crop.tl::before {
+  top: 9px;
+}
+.crop.tl::after {
+  left: 9px;
+}
+.crop.tr {
+  right: -14px;
+  top: -14px;
+}
+.crop.tr::before {
+  top: 9px;
+}
+.crop.tr::after {
+  left: 0;
+}
+.crop.bl {
+  left: -14px;
+  bottom: -14px;
+}
+.crop.bl::before {
+  top: 0;
+}
+.crop.bl::after {
+  left: 9px;
+}
+.crop.br {
+  right: -14px;
+  bottom: -14px;
+}
+.crop.br::before {
+  top: 0;
+}
+.crop.br::after {
+  left: 0;
+}
+
+/* Small square tool buttons tucked into the sheet corner. */
+.tool {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  background: rgba(255, 254, 251, 0.92);
+  color: var(--color-graphite);
+  transition:
+    color 120ms,
+    border-color 120ms,
+    background 120ms;
+}
+.tool:hover:not(:disabled) {
+  color: var(--color-ink);
+  border-color: #a1a1aa;
+}
+.tool[aria-pressed='true'] {
+  color: var(--color-ghost);
+  border-color: rgba(230, 57, 70, 0.45);
+  background: rgba(230, 57, 70, 0.06);
+}
+.tool:disabled {
+  opacity: 0.4;
+}
+
+/* Hint tags: punched-out labels on the title block. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px dashed #a1a1aa;
+  border-radius: 4px;
+  background: var(--color-sheet);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-graphite);
+  white-space: nowrap;
+}
+.tag:hover:not(:disabled) {
+  border-style: solid;
+  color: var(--color-ink);
+}
+.tag:disabled {
+  opacity: 0.45;
+}
+
+.field {
+  border: 1px solid var(--color-rule);
+  background: var(--color-sheet);
+  border-radius: 8px;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+.field:focus-within {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.06);
+}
+
+.btn-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: transform 80ms, opacity 120ms;
+}
+.btn-ink:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-ink:disabled {
+  opacity: 0.35;
+}
+
+.btn-line {
+  border: 1px solid var(--color-rule);
+  background: var(--color-sheet);
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.btn-line:hover:not(:disabled) {
+  border-color: #a1a1aa;
+}
+
+/* Similarity bar fill grows from 0 when a guess lands. */
+@keyframes fill-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.fill {
+  transform-origin: left center;
+  animation: fill-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+.shake {
+  animation: shake 220ms ease-in-out 2;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.sheet-in {
+  animation: sheet-in 220ms ease-out both;
+}
+
+.scrim {
+  background: rgba(250, 249, 246, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .shake,
+  .sheet-in {
+    animation: none;
+  }
+}

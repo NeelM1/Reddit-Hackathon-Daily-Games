@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Reddle</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <h1>Reddle<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4500" d="M12 2 3 12h5.5v10h7V12H21z"/></svg></h1>
+  <div id="sub">&nbsp;</div>
+</header>
+<main>
+  <div id="boardWrap"><div id="board"></div></div>
+  <div id="kb"></div>
+  <footer>
+    <button id="btnYest">Yesterday's answer</button>
+    <button id="btnStats">Show stats</button>
+    <button id="btnHelp">How to play</button>
+  </footer>
+</main>
+
+<div class="overlay" id="mHelp"><div class="modal" role="dialog" aria-label="How to play">
+  <button class="close" aria-label="Close">&times;</button>
+  <h2>How to play Reddle</h2>
+  <p class="lede">A word ladder for the front page of the internet. Every road leads to one place.</p>
+  <h3>Get to "REDDIT" in as few steps as possible</h3>
+  <p>Each word must be one step from the last. A step is changing one letter:</p>
+  <div class="ex">
+    <div class="row"><div class="tile">B</div><div class="tile chg">A</div><div class="tile">R</div><div class="tile">N</div></div>
+    <div class="row"><div class="tile">B</div><div class="tile chg">O</div><div class="tile">R</div><div class="tile">N</div></div>
+  </div>
+  <p>&hellip;or adding or removing a single letter:</p>
+  <div class="exs">
+    <div class="ex"><div class="row"><div class="tile">R</div><div class="tile">E</div><div class="tile gap"></div><div class="tile">M</div><div class="tile">I</div><div class="tile">T</div></div>
+      <div class="row"><div class="tile">R</div><div class="tile">E</div><div class="tile chg">E</div><div class="tile">M</div><div class="tile">I</div><div class="tile">T</div></div>add</div>
+    <div class="ex"><div class="row"><div class="tile">S</div><div class="tile chg">M</div><div class="tile">I</div><div class="tile">T</div></div>
+      <div class="row"><div class="tile">S</div><div class="tile gap"></div><div class="tile">I</div><div class="tile">T</div></div>remove</div>
+    <div class="ex"><div class="row"><div class="tile">E</div><div class="tile chg">D</div><div class="tile">I</div><div class="tile">T</div></div>
+      <div class="row"><div class="tile">E</div><div class="tile chg">M</div><div class="tile">I</div><div class="tile">T</div></div>change</div>
+  </div>
+  <p>Letters sitting where they belong in <b>REDDIT</b> turn orange. A new starting word drops every day. Can you find the shortest path?</p>
+  <button class="play" id="btnPlay">Click here to play!</button>
+</div></div>
+
+<div class="overlay" id="mStats"><div class="modal" role="dialog" aria-label="Results">
+  <button class="close" aria-label="Close">&times;</button>
+  <div id="result"></div>
+  <h3>Stats:</h3>
+  <div class="stats">
+    <div><b id="sW">0</b><span>Wins</span></div>
+    <div><b id="sA">0.00</b><span>Avg. Extra Guesses</span></div>
+    <div><b id="sC">0</b><span>Current Streak</span></div>
+    <div><b id="sB">0</b><span>Best Streak</span></div>
+  </div>
+  <h3>Distribution:</h3>
+  <div class="dist"><div class="lab">Extra guesses</div><div class="bars" id="bars"></div></div>
+  <div class="community" id="community"></div>
+  <div class="again">Next ladder in <b id="cd">0:00:00</b></div>
+</div></div>
+
+<div class="overlay" id="mYest"><div class="modal" role="dialog" aria-label="Yesterday's answer">
+  <button class="close" aria-label="Close">&times;</button>
+  <h2>Yesterday's answer</h2>
+  <div id="yest"></div>
+</div></div>
+
+<div id="toast"></div>
+<script type="module" src="./game.ts"></script>
+</body>
+</html>

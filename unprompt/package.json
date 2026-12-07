@@ -1,0 +1,43 @@
+{
+  "private": true,
+  "name": "unpromptdaily",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Unprompt: a daily game where you guess the exact prompt PenGPT was given to draw a sketch.",
+  "scripts": {
+    "build": "vite build",
+    "dev": "devvit playtest",
+    "dev:local": "vite --config tools/local/vite.local.config.ts",
+    "build:static": "vite build --config tools/static/vite.static.config.ts",
+    "pack": "python gen/pack.py",
+    "verify": "tsx tools/verify.ts",
+    "deploy": "npm run test:types && npm run build && devvit upload",
+    "launch": "npm run deploy && devvit publish",
+    "login": "devvit login",
+    "test:types": "tsc --build"
+  },
+  "engines": { "node": ">=22.0.0" },
+  "dependencies": {
+    "@devvit/start": "0.15.4",
+    "@devvit/web": "0.15.4",
+    "@fontsource/inter": "^5.2.0",
+    "@fontsource/jetbrains-mono": "^5.2.0",
+    "devvit": "0.15.4",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.7"
+  }
+}

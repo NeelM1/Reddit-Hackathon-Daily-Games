@@ -1,0 +1,128 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sea-deep);
+}
+
+.splash-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.splash-top {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.splash-title {
+  padding: 10px 14px 11px;
+  max-width: 64%;
+}
+
+.splash-title h1 {
+  margin: 1px 0 0;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.splash-date {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+.splash-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px 0 8px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.brand-ball {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #dfe8ee);
+  box-shadow: inset 0 0 0 1.5px rgba(20, 50, 74, 0.25), 4px 0 0 -1px rgba(20, 50, 74, 0.18);
+}
+
+.splash-bottom {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.splash-info {
+  width: min(420px, 100%);
+  padding: 12px 14px 14px;
+}
+
+.splash-desc {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.splash-stats {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.splash-stats > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.splash-stats b {
+  display: block;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.splash-stats span {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.splash-play {
+  width: 100%;
+  height: 50px;
+  font-size: 17px;
+}
+
+.splash-build {
+  display: block;
+  margin: 6px auto 0;
+  min-height: 32px;
+  font-size: 14px;
+}

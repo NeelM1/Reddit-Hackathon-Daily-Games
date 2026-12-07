@@ -1,0 +1,203 @@
+export type Spectrum = {
+  left: string;
+  right: string;
+};
+
+export type SpectrumCard = {
+  id: number;
+  sides: [Spectrum, Spectrum];
+};
+
+const PAIRS: [string, string][] = [
+  ['Freezing', 'Scorching'],
+  ['Useless invention', 'Useful invention'],
+  ['Underrated', 'Overrated'],
+  ['Smells bad', 'Smells good'],
+  ['Normal pet', 'Weird pet'],
+  ['Easy to spell', 'Hard to spell'],
+  ['Trashy', 'Classy'],
+  ['Quiet place', 'Loud place'],
+  ['Forgettable movie', 'Unforgettable movie'],
+  ['Cheap date', 'Expensive date'],
+  ['Villain', 'Hero'],
+  ['Mildly annoying', 'Infuriating'],
+  ['Kid food', 'Grown-up food'],
+  ['Boring hobby', 'Thrilling hobby'],
+  ['Ancient', 'Brand new'],
+  ['Soft', 'Hard'],
+  ['Tiny', 'Enormous'],
+  ['Unhealthy snack', 'Healthy snack'],
+  ['Bad superpower', 'Great superpower'],
+  ['Introvert activity', 'Extrovert activity'],
+  ['Square', 'Round'],
+  ['Fantasy', 'Sci-fi'],
+  ['Guilty pleasure', 'Proud pleasure'],
+  ['Short-lived', 'Lasts forever'],
+  ['Feels like work', 'Feels like play'],
+  ['Mainstream', 'Niche'],
+  ['Dry', 'Wet'],
+  ['Dangerous job', 'Safe job'],
+  ['Bad gift', 'Good gift'],
+  ['Calm animal', 'Chaotic animal'],
+  ['Rural', 'Urban'],
+  ['Sad song', 'Happy song'],
+  ['Worst topping', 'Best topping'],
+  ['Simple', 'Complicated'],
+  ['Fragile', 'Indestructible'],
+  ['Morning thing', 'Night thing'],
+  ['Needs no skill', 'Needs huge skill'],
+  ['Low effort', 'High effort'],
+  ['Overpriced', 'A steal'],
+  ['Cute', 'Terrifying'],
+  ['Comfortable shoes', 'Painful shoes'],
+  ['Normal to own', 'Weird to own'],
+  ['Internet famous', 'Actually famous'],
+  ['Messy food', 'Clean food'],
+  ['Harmless', 'Lethal'],
+  ['Bad habit', 'Good habit'],
+  ['Basic', 'Hipster'],
+  ['Tastes like nothing', 'Tastes intense'],
+  ['Slow', 'Fast'],
+  ['Unpopular opinion', 'Popular opinion'],
+  ['Mild crime', 'Serious crime'],
+  ['Relaxing', 'Stressful'],
+  ['Bad movie', 'Good movie'],
+  ['Nerdy', 'Cool'],
+  ['Cat person thing', 'Dog person thing'],
+  ['Summer', 'Winter'],
+  ['Pointless', 'Essential'],
+  ['Cringe', 'Based'],
+  ['Romantic', 'Unromantic'],
+  ['Light', 'Heavy'],
+  ['Better hot', 'Better cold'],
+  ['Fiction', 'Real'],
+  ['Weak', 'Strong'],
+  ['Bad smell in a car', 'Good smell in a car'],
+  ['Rare', 'Common'],
+  ['Hard to sit through', 'Easy to binge'],
+  ['Normal sandwich', 'Cursed sandwich'],
+  ['Requires luck', 'Requires skill'],
+  ['Underground', 'In the sky'],
+  ['Worst school subject', 'Best school subject'],
+  ['Sounds fake', 'Sounds real'],
+  ['Mild weather', 'Extreme weather'],
+  ['Wholesome', 'Unhinged'],
+  ['Hard to pronounce', 'Easy to pronounce'],
+  ['Old person name', 'Young person name'],
+  ['Square meal', 'Snack'],
+  ['Clean', 'Filthy'],
+  ['Sidekick', 'Main character'],
+  ['Bad roommate habit', 'Good roommate habit'],
+  ['Inexcusable', 'Totally fine'],
+  ['Silent movie', 'Blockbuster'],
+  ['Smooth', 'Bumpy'],
+  ['Normal phobia', 'Strange phobia'],
+  ['Free time', 'Busy time'],
+  ['Worth the hype', 'Not worth the hype'],
+  ['Ugly', 'Beautiful'],
+  ['Better alone', 'Better with friends'],
+  ['Beginner hobby', 'Expert hobby'],
+  ['Mean', 'Kind'],
+  ['Gross', 'Delicious'],
+  ['Wild animal', 'Domestic animal'],
+  ['Cheap', 'Luxury'],
+  ['Calm sport', 'Violent sport'],
+  ['Old-fashioned', 'Futuristic'],
+  ['Bad first date idea', 'Great first date idea'],
+  ['Short', 'Tall'],
+  ['Forbidden', 'Encouraged'],
+  ['Bland name', 'Epic name'],
+  ['Sweet', 'Savory'],
+  ['Trustworthy', 'Sketchy'],
+  ['Comedy', 'Tragedy'],
+  ['Natural', 'Artificial'],
+  ['Hated chore', 'Tolerable chore'],
+  ['Small talk topic', 'Deep talk topic'],
+  ['Lowbrow', 'Highbrow'],
+  ['Calming color', 'Aggressive color'],
+  ['Hard to find', 'Everywhere'],
+  ['Thin', 'Thick'],
+  ['Worst holiday', 'Best holiday'],
+  ['Easy to draw', 'Hard to draw'],
+  ['Bad advice', 'Good advice'],
+  ['Embarrassing', 'Impressive'],
+  ['Optional', 'Mandatory'],
+  ['Lazy', 'Productive'],
+  ['Nice to hear', 'Painful to hear'],
+  ['Ordinary', 'Magical'],
+  ['Dull', 'Sharp'],
+  ['Bad pizza', 'Good pizza'],
+  ['Unknown', 'Iconic'],
+  ['Bad karaoke song', 'Good karaoke song'],
+  ['Normal greeting', 'Weird greeting'],
+  ['Peaceful', 'Chaotic'],
+  ['Healthy', 'Deadly'],
+  ['Flexible', 'Rigid'],
+  ['Spicy', 'Mild'],
+  ['Sounds smart', 'Sounds dumb'],
+  ['Past', 'Future'],
+  ['Hard to clean', 'Easy to clean'],
+  ['Dorky', 'Sexy'],
+  ['Feels short', 'Feels endless'],
+  ['Common sense', 'Rocket science'],
+  ['Worst Reddit post', 'Best Reddit post'],
+  ['Lurker', 'Power user'],
+  ['Upvote', 'Downvote'],
+  ['Touch grass', 'Terminally online'],
+  ['Mild take', 'Hot take'],
+  ['Wise', 'Foolish'],
+  ['Dark', 'Bright'],
+  ['Selfish', 'Selfless'],
+  ['Useless degree', 'Useful degree'],
+  ['Low stakes', 'High stakes'],
+  ['Cozy', 'Uncomfortable'],
+  ['Bad name for a pet', 'Good name for a pet'],
+  ['Loved by kids', 'Loved by adults'],
+  ['Disposable', 'Heirloom'],
+  ['Gets better with age', 'Gets worse with age'],
+  ['Sport', 'Not a sport'],
+  ['Soup', 'Not soup'],
+  ['Sandwich', 'Not a sandwich'],
+  ['Breakfast food', 'Dinner food'],
+  ['Introductory', 'Advanced'],
+  ['Hidden gem', 'Tourist trap'],
+  ['Bad tattoo', 'Good tattoo'],
+  ['Red flag', 'Green flag'],
+  ['Mid', 'Peak'],
+];
+
+export const DECK: SpectrumCard[] = Array.from(
+  { length: Math.floor(PAIRS.length / 2) },
+  (_, index) => {
+    const front = PAIRS[index * 2] ?? ['Left', 'Right'];
+    const back = PAIRS[index * 2 + 1] ?? ['Left', 'Right'];
+    return {
+      id: index,
+      sides: [
+        { left: front[0], right: front[1] },
+        { left: back[0], right: back[1] },
+      ],
+    };
+  }
+);
+
+export const cardAt = (id: number): SpectrumCard => {
+  const size = DECK.length;
+  const index = ((Math.floor(id) % size) + size) % size;
+  return (
+    DECK[index] ?? {
+      id: 0,
+      sides: [
+        { left: 'Cold', right: 'Hot' },
+        { left: 'Bad', right: 'Good' },
+      ],
+    }
+  );
+};
+
+export const drawCardId = (random: number, exclude: number[] = []): number => {
+  const pool = DECK.filter((card) => !exclude.includes(card.id));
+  const source = pool.length > 0 ? pool : DECK;
+  const pick = source[Math.floor(random * source.length) % source.length];
+  return pick ? pick.id : 0;
+};

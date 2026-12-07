@@ -1,0 +1,41 @@
+{
+  "private": true,
+  "name": "tumblervault",
+  "version": "0.0.0",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "devvit playtest",
+    "dev:local": "vite --config tools/local/vite.local.config.ts",
+    "verify": "tsx tools/verify.ts",
+    "deploy": "npm run test:types && npm run build && devvit upload",
+    "launch": "npm run deploy && devvit publish",
+    "login": "devvit login",
+    "test:types": "tsc --build"
+  },
+  "engines": { "node": ">=22.0.0" },
+  "dependencies": {
+    "@devvit/start": "0.15.4",
+    "@devvit/web": "0.15.4",
+    "@fontsource/jetbrains-mono": "^5.2.0",
+    "@fontsource/space-grotesk": "^5.2.0",
+    "devvit": "0.15.4",
+    "express": "^5.3.0",
+    "lucide-react": "^1.80.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.7"
+  }
+}

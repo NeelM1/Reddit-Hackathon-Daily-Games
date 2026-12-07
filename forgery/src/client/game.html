@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Forgery</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="clerkbar">
+      <h1 class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20 20l8 8" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M9 10.5c1.5-2 4-2.8 6.2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg><span>FORGERY</span></h1>
+      <span class="chip" id="case-chip">CASE —</span>
+      <nav class="tabs" aria-label="Sections">
+        <button class="tab on" data-tab="case">Today's case</button>
+        <button class="tab" data-tab="fake">The fakes pile</button>
+        <button class="tab" data-tab="workshop">Workshop</button>
+      </nav>
+      <div class="bar-actions">
+        <button class="icon-btn" id="btn-sound" title="Sound" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+        <button class="icon-btn" id="btn-boards" title="Leaderboards" aria-label="Leaderboards"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 20h8M9 17h6"/></svg></button>
+        <button class="icon-btn" id="btn-help" title="How to play" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
+      </div>
+    </header>
+    <main id="view"><p class="boot">Fetching today's case file…</p></main>
+    <div id="modal-root"></div>
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>

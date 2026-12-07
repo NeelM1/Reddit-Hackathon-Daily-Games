@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "blendin-dev",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "splash.html",
+        "height": "tall"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "media": true,
+    "reddit": {
+      "enable": true,
+      "asUser": [
+        "SUBMIT_COMMENT"
+      ]
+    },
+    "http": {
+      "enable": true,
+      "domains": [
+        "i.redd.it",
+        "styles.redditmedia.com"
+      ]
+    }
+  },
+  "scheduler": {
+    "tasks": {
+      "new-scene": {
+        "endpoint": "/internal/scheduler/new-scene",
+        "cron": "3 4,16 * * *"
+      }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Blend In: post the next scene now",
+        "description": "Posts the next numbered scene right away. One is also posted automatically every 12 hours, at 04:03 and 16:03 UTC.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-next"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onAppUpgrade": "/internal/triggers/on-app-upgrade"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "blendin_dev_dev"
+  }
+}

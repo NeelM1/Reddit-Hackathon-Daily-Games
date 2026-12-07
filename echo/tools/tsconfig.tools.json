@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/tools",
+    "tsBuildInfoFile": "../dist/types/tools/tsconfig.tools.tsbuildinfo",
+    "types": [
+      "node"
+    ],
+    "rootDir": ".."
+  },
+  "include": [
+    "../vite.config.ts",
+    "local/**/*",
+    "*.ts",
+    "../src/shared/**/*",
+    "../src/client/game/raycast.ts",
+    "../src/shared/**/*.json"
+  ],
+  "exclude": []
+}

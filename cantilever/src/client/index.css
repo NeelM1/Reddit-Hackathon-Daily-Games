@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-600.css';
+
+@theme {
+  --color-paper: #f4f1ea;
+  --color-sheet: #fbf9f4;
+  --color-rule: #ddd7cc;
+  --color-ink: #1e1e1e;
+  --color-ink-soft: #5b564d;
+  --color-ink-faint: #8a8376;
+  --color-oak: #d4a373;
+  --color-terra: #c85a32;
+  --color-slate: #3d405b;
+  --color-sage: #5f7a61;
+  --color-brass: #c9a227;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───── buttons: drafting-office hardware, hard offset shadow ───── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 3px;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  box-shadow: 2px 2px 0 var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 60ms ease-out,
+    box-shadow 60ms ease-out;
+}
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-terra);
+  outline-offset: 2px;
+}
+.btn-terra {
+  background: var(--color-terra);
+  color: #fbf9f4;
+}
+.btn-brass {
+  background: var(--color-brass);
+}
+.btn-slate {
+  background: var(--color-slate);
+  color: #fbf9f4;
+}
+.btn-flat {
+  box-shadow: none;
+  border-color: transparent;
+  background: transparent;
+}
+.btn-flat:active:not(:disabled) {
+  transform: none;
+  background: rgba(30, 30, 30, 0.06);
+}
+
+/* ───── surface 1: the title block of a drawing sheet ───── */
+.titleblock {
+  background: var(--color-sheet);
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+.tb-grid {
+  display: grid;
+  gap: 1.5px;
+  background: var(--color-ink);
+}
+.tb-grid > * {
+  background: var(--color-sheet);
+}
+.tb-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-faint);
+}
+
+/* ───── surface 2: a paper slip pinned with drafting tape ───── */
+.slip {
+  position: relative;
+  background: #fffdf8;
+  border: 1px solid #cfc7b8;
+  box-shadow: 0 1px 0 #cfc7b8, 0 8px 18px -10px rgba(30, 30, 30, 0.35);
+}
+.slip::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 64px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(223, 214, 190, 0.85);
+  border-left: 1px dashed rgba(30, 30, 30, 0.12);
+  border-right: 1px dashed rgba(30, 30, 30, 0.12);
+}
+
+/* ───── the approval stamp ───── */
+.stamp {
+  display: inline-block;
+  padding: 3px 8px 2px;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+  animation: stamp-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes stamp-in {
+  from {
+    transform: rotate(-7deg) scale(1.8);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-7deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.sheet-up {
+  animation: sheet-up 320ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp,
+  .sheet-up {
+    animation: none;
+  }
+}

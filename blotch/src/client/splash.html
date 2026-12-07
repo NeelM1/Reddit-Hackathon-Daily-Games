@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Blotch</title>
+  </head>
+  <body class="splash-body">
+    <main class="splash">
+      <div class="splash-head">
+        <svg class="blot" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c5 0 6 5 10 6s9-2 10 3-4 6-3 10 5 7 2 11-7 0-10 3-2 8-8 8-5-6-9-7-9 3-11-2 3-6 2-10-5-6-3-10 7-1 9-5 6-7 11-7Z" fill="currentColor"/></svg>
+        <span class="word">blotch</span><span class="day" id="day-num">&nbsp;</span>
+      </div>
+      <div class="splash-art"><canvas aria-label="Today's three squiggles"></canvas></div>
+      <p class="splash-meta" id="meta">Three squiggles. Limited ink. No undo.</p>
+      <button class="btn big" id="go">Draw today's picture</button>
+    </main>
+    <script type="module" src="./splash.js"></script>
+  </body>
+</html>

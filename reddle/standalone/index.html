@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Reddle</title>
+<meta name="description" content="A daily word ladder: climb from today's word to REDDIT, one letter at a time.">
+<style>
+:root{
+  --bg:#f3f1ee; --panel:#fbfaf8; --ink:#1a1a1b; --muted:#6b6b6e; --line:#77777a;
+  --tile:#f3f1ee; --hit:#ff4500; --hit-ink:#fff; --change:#3b5b8c;
+  --key:#c9c6c1; --key-ink:#1a1a1b; --overlay:rgba(26,26,27,.45); --bar:#d9d6d1; --bar-hi:#ff4500;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141415; --panel:#1f1f21; --ink:#ededee; --muted:#9a9a9e; --line:#5a5a5e;
+    --tile:#141415; --key:#4a4a4e; --key-ink:#ededee; --overlay:rgba(0,0,0,.6); --bar:#333336;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  display:flex;flex-direction:column;align-items:center;overflow:hidden}
+header{width:100%;text-align:center;border-bottom:1px solid var(--line);padding:6px 16px 10px;flex:none}
+h1{margin:0;font-family:"Arial Black","Arial Bold",Gadget,sans-serif;font-weight:900;font-size:clamp(30px,8vw,40px);
+  letter-spacing:-.5px;display:inline-flex;align-items:center;gap:8px}
+h1 svg{width:.85em;height:.85em}
+#sub{color:var(--muted);font-size:15px;margin-top:2px}
+main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center}
+#boardWrap{flex:1;min-height:0;width:100%;overflow-y:auto;padding:28px 16px 40px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent);
+  scrollbar-width:none}
+#boardWrap::-webkit-scrollbar{display:none}
+#board{display:flex;flex-direction:column;align-items:center;gap:6px}
+.row{display:flex;gap:7px}
+.tile{width:clamp(44px,13vw,66px);height:clamp(44px,13vw,66px);border:2px solid var(--line);background:var(--tile);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(22px,6.5vw,32px);text-transform:uppercase;user-select:none}
+.tile.hit{background:var(--hit);border-color:var(--hit);color:var(--hit-ink)}
+.tile.empty{border-style:dashed;opacity:.55}
+.tile.cursor{border-color:var(--ink)}
+.tile.pop{animation:pop .1s ease-out}
+.row.shake{animation:shake .35s}
+.row.win .tile{animation:flip .5s ease both}
+@keyframes pop{50%{transform:scale(1.08)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+#kb{flex:none;width:100%;max-width:500px;padding:6px 8px 4px;user-select:none}
+.krow{display:flex;justify-content:center;gap:6px;margin-bottom:7px}
+.key{flex:1;max-width:40px;height:44px;border:0;border-radius:4px;background:var(--key);color:var(--key-ink);
+  font:700 15px/1 inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.key.wide{max-width:62px;flex:1.5;font-size:12px}
+.key:active{filter:brightness(.88)}
+footer{flex:none;display:flex;gap:clamp(24px,10vw,64px);justify-content:center;padding:6px 16px 14px}
+footer button{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;padding:4px}
+footer button:hover{color:var(--ink)}
+/* modals */
+.overlay{position:fixed;inset:0;background:var(--overlay);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.overlay.open{display:flex}
+.modal{background:var(--panel);color:var(--ink);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);width:100%;max-width:520px;
+  max-height:calc(100vh - 32px);overflow-y:auto;padding:22px 24px 18px;position:relative;animation:rise .18s ease-out}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+.close{position:absolute;right:10px;top:8px;background:none;border:0;font-size:26px;line-height:1;color:var(--muted);cursor:pointer;padding:6px}
+.modal h2{font-weight:400;font-size:24px;text-align:center;margin:0 0 18px}
+.modal h3{font-size:18px;margin:16px 0 10px}
+.modal p{margin:8px 0;font-size:15px;line-height:1.45}
+.lede{color:var(--muted);font-style:italic}
+.ex{display:flex;flex-direction:column;align-items:center;gap:2px;margin:12px 0}
+.ex .row{gap:2px;background:#1d1d1f;padding:2px}
+.ex .tile{width:46px;height:46px;font-size:24px;background:#1d1d1f;color:#e9e9ea;border-color:#58585c}
+.ex .tile.chg{background:var(--change);border-color:#7d93b8;color:#fff}
+.ex .tile.gap{background:#1d1d1f;border:2px dashed #58585c}
+.exs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px;color:var(--muted)}
+@media (max-width:480px){.exs{grid-template-columns:1fr}}
+.exs .ex{margin:4px 0}
+.exs .tile{width:26px;height:26px;font-size:15px}
+.play{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:18px;cursor:pointer}
+.play:hover{color:var(--ink)}
+.big{font-weight:700;font-size:clamp(26px,7vw,34px);text-align:center;margin:-8px 0 16px}
+.big small{font-size:.6em}
+.link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}
+.stats{display:flex;justify-content:space-around;text-align:center;margin:4px 0 8px}
+.stats b{display:block;font-weight:400;font-size:32px}
+.stats span{font-size:12px}
+.dist{display:flex;gap:8px;align-items:stretch}
+.dist .lab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;text-align:center}
+.bars{flex:1}
+.bar{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:13px}
+.bar i{font-style:normal;width:22px;text-align:right}
+.bar div{flex:1;background:var(--bar);height:20px}
+.bar div span{display:inline-block;height:100%;min-width:18px;background:#77777a;color:#fff;font-weight:700;padding:0 4px;line-height:20px;font-size:13px}
+.bar.me div span{background:var(--bar-hi)}
+.again{text-align:center;margin-top:14px}
+.path{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;font-weight:600;letter-spacing:.5px}
+.path span:not(:last-child)::after{content:" →";color:var(--muted);font-weight:400}
+#toast{position:fixed;top:92px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;
+  font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;white-space:nowrap}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>Reddle<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4500" d="M12 2 3 12h5.5v10h7V12H21z"/></svg></h1>
+  <div id="sub">&nbsp;</div>
+</header>
+<main>
+  <div id="boardWrap"><div id="board"></div></div>
+  <div id="kb"></div>
+  <footer>
+    <button id="btnYest">Yesterday's answer</button>
+    <button id="btnStats">Show stats</button>
+    <button id="btnHelp">How to play</button>
+  </footer>
+</main>
+
+<div class="overlay" id="mHelp"><div class="modal" role="dialog" aria-label="How to play">
+  <button class="close" aria-label="Close">&times;</button>
+  <h2>How to play Reddle</h2>
+  <p class="lede">A word ladder for the front page of the internet. Every road leads to one place.</p>
+  <h3>Get to "REDDIT" in as few steps as possible</h3>
+  <p>Each word must be one step from the last. A step is changing one letter:</p>
+  <div class="ex">
+    <div class="row"><div class="tile">B</div><div class="tile chg">A</div><div class="tile">R</div><div class="tile">N</div></div>
+    <div class="row"><div class="tile">B</div><div class="tile chg">O</div><div class="tile">R</div><div class="tile">N</div></div>
+  </div>
+  <p>&hellip;or adding or removing a single letter:</p>
+  <div class="exs">
+    <div class="ex"><div class="row"><div class="tile">R</div><div class="tile">E</div><div class="tile gap"></div><div class="tile">M</div><div class="tile">I</div><div class="tile">T</div></div>
+      <div class="row"><div class="tile">R</div><div class="tile">E</div><div class="tile chg">E</div><div class="tile">M</div><div class="tile">I</div><div class="tile">T</div></div>add</div>
+    <div class="ex"><div class="row"><div class="tile">S</div><div class="tile chg">M</div><div class="tile">I</div><div class="tile">T</div></div>
+      <div class="row"><div class="tile">S</div><div class="tile gap"></div><div class="tile">I</div><div class="tile">T</div></div>remove</div>
+    <div class="ex"><div class="row"><div class="tile">E</div><div class="tile chg">D</div><div class="tile">I</div><div class="tile">T</div></div>
+      <div class="row"><div class="tile">E</div><div class="tile chg">M</div><div class="tile">I</div><div class="tile">T</div></div>change</div>
+  </div>
+  <p>Letters sitting where they belong in <b>REDDIT</b> turn orange. A new starting word drops every day. Can you find the shortest path?</p>
+  <button class="play" id="btnPlay">Click here to play!</button>
+</div></div>
+
+<div class="overlay" id="mStats"><div class="modal" role="dialog" aria-label="Results">
+  <button class="close" aria-label="Close">&times;</button>
+  <div id="result"></div>
+  <h3>Stats:</h3>
+  <div class="stats">
+    <div><b id="sW">0</b><span>Wins</span></div>
+    <div><b id="sA">0.00</b><span>Avg. Extra Guesses</span></div>
+    <div><b id="sC">0</b><span>Current Streak</span></div>
+    <div><b id="sB">0</b><span>Best Streak</span></div>
+  </div>
+  <h3>Distribution:</h3>
+  <div class="dist"><div class="lab">Extra guesses</div><div class="bars" id="bars"></div></div>
+  <div class="again">Play again in <b id="cd">0:00:00</b></div>
+</div></div>
+
+<div class="overlay" id="mYest"><div class="modal" role="dialog" aria-label="Yesterday's answer">
+  <button class="close" aria-label="Close">&times;</button>
+  <h2>Yesterday's answer</h2>
+  <div id="yest"></div>
+</div></div>
+
+<div id="toast"></div>
+
+<script src="words.js"></script>
+<script>
+(() => {
+const TARGET = 'REDDIT', MAXLEN = 7, MINLEN = 3, EPOCH = new Date(2026, 10, 19); // #1 = Nov 19 2026
+const $ = s => document.querySelector(s);
+
+// ---------- dictionary ----------
+const DIST = new Map();
+LADDER_GROUPS.split('|').forEach((g, d) => g && g.split(',').forEach(w => DIST.set(w, d)));
+const UNREACH = new Set(LADDER_UNREACHABLE.split(','));
+const isWord = w => DIST.has(w) || UNREACH.has(w);
+const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function oneStep(a, b) {
+  if (a === b) return false;
+  if (a.length === b.length) { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i] && ++n > 1) return false; return n === 1; }
+  if (Math.abs(a.length - b.length) !== 1) return false;
+  const [s, l] = a.length < b.length ? [a, b] : [b, a];
+  for (let i = 0; i < l.length; i++) if (l.slice(0, i) + l.slice(i + 1) === s) return true;
+  return false;
+}
+function neighbors(w) {
+  const r = new Set();
+  for (let i = 0; i <= w.length; i++) {
+    for (const c of A) {
+      const ins = w.slice(0, i) + c + w.slice(i); if (DIST.has(ins)) r.add(ins);
+      if (i < w.length) { const s = w.slice(0, i) + c + w.slice(i + 1); if (s !== w && DIST.has(s)) r.add(s); }
+    }
+    if (i < w.length) { const d = w.slice(0, i) + w.slice(i + 1); if (DIST.has(d)) r.add(d); }
+  }
+  return [...r];
+}
+function bestPath(start) {
+  const p = [start]; let w = start;
+  while (w !== TARGET) { const d = DIST.get(w); w = neighbors(w).filter(n => DIST.get(n) === d - 1).sort()[0]; p.push(w); }
+  return p;
+}
+
+// ---------- daily puzzle ----------
+function dayIndex(date = new Date()) {
+  const a = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  return Math.round((a - EPOCH) / 864e5);
+}
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const ORDER = (() => { const a = LADDER_STARTS.slice(), r = rng(1337); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })();
+const startFor = idx => ORDER[((idx % ORDER.length) + ORDER.length) % ORDER.length];
+
+// ---------- storage ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('reddle:' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('reddle:' + k, JSON.stringify(v)); } catch {} }
+};
+const TODAY = dayIndex(), START = startFor(TODAY), BEST = DIST.get(START);
+let game = store.get('game', null);
+if (!game || game.day !== TODAY) game = { day: TODAY, guesses: [], done: false };
+let stats = store.get('stats', { wins: 0, extra: 0, cur: 0, best: 0, last: null, dist: [0, 0, 0, 0, 0, 0, 0] });
+let typed = '';
+
+$('#sub').textContent = `#${TODAY + 1}: ${START}`;
+
+// ---------- board ----------
+const board = $('#board'), wrap = $('#boardWrap');
+function rowEl(word, cls = '') {
+  const r = document.createElement('div'); r.className = 'row ' + cls;
+  for (let i = 0; i < word.length; i++) {
+    const t = document.createElement('div'); t.className = 'tile' + (word[i] === TARGET[i] ? ' hit' : ''); t.textContent = word[i]; r.appendChild(t);
+  }
+  return r;
+}
+function render(popLast = false) {
+  board.innerHTML = '';
+  board.appendChild(rowEl(START));
+  game.guesses.forEach((g, i) => board.appendChild(rowEl(g, game.done && i === game.guesses.length - 1 ? 'win' : '')));
+  if (!game.done) {
+    const prev = game.guesses.at(-1) || START;
+    const n = Math.min(MAXLEN, Math.max(prev.length, typed.length + 1));
+    const r = document.createElement('div'); r.className = 'row'; r.id = 'live';
+    for (let i = 0; i < n; i++) {
+      const t = document.createElement('div');
+      t.className = 'tile' + (i < typed.length ? '' : ' empty') + (i === typed.length ? ' cursor' : '') + (popLast && i === typed.length - 1 ? ' pop' : '');
+      t.textContent = typed[i] || ''; r.appendChild(t);
+    }
+    board.appendChild(r);
+  }
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+// ---------- input ----------
+let toastT;
+function toast(msg, ms = 1400) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+function shake() { const r = $('#live'); if (!r) return; r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); }
+function anyOpen() { return !!document.querySelector('.overlay.open'); }
+
+function press(k) {
+  if (game.done || anyOpen()) return;
+  if (k === 'ENTER') return submit();
+  if (k === 'BACK') { typed = typed.slice(0, -1); return render(); }
+  if (/^[A-Z]$/.test(k) && typed.length < MAXLEN) { typed += k; render(true); }
+}
+function submit() {
+  const prev = game.guesses.at(-1) || START;
+  if (typed.length < MINLEN) { shake(); return toast('Not enough letters'); }
+  if (!isWord(typed)) { shake(); return toast('Not in word list'); }
+  if (!oneStep(prev, typed)) { shake(); return toast('Change, add, or remove exactly one letter'); }
+  game.guesses.push(typed); typed = '';
+  if (game.guesses.at(-1) === TARGET) win();
+  store.set('game', game); render();
+  if (game.done) setTimeout(() => openStats(), 900);
+}
+function win() {
+  game.done = true;
+  const extra = game.guesses.length - BEST;
+  stats.wins++; stats.extra += extra; stats.dist[Math.min(6, extra)]++;
+  stats.cur = stats.last === TODAY - 1 ? stats.cur + 1 : 1; stats.best = Math.max(stats.best, stats.cur); stats.last = TODAY;
+  store.set('stats', stats);
+}
+
+// keyboard
+const KB = ['QWERTYUIOP', 'ASDFGHJKL', ['ENTER', ...'ZXCVBNM', 'BACK']];
+$('#kb').innerHTML = KB.map(r => `<div class="krow">${[...r].map(k =>
+  `<button class="key${k.length > 1 ? ' wide' : ''}" data-k="${k}" aria-label="${k === 'BACK' ? 'Backspace' : k}">${k === 'ENTER' ? 'Enter' : k === 'BACK' ? '&#9003;' : k}</button>`).join('')}</div>`).join('');
+$('#kb').addEventListener('click', e => { const b = e.target.closest('.key'); if (b) { press(b.dataset.k); b.blur(); } });
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape') return closeAll();
+  if (e.key === 'Enter') { e.preventDefault(); if (anyOpen()) return; press('ENTER'); }
+  else if (e.key === 'Backspace') press('BACK');
+  else if (/^[a-z]$/i.test(e.key)) press(e.key.toUpperCase());
+});
+
+// ---------- modals ----------
+function open(id) { closeAll(); $(id).classList.add('open'); }
+function closeAll() { document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open')); }
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o || e.target.closest('.close')) closeAll(); }));
+$('#btnPlay').onclick = closeAll;
+$('#btnHelp').onclick = () => open('#mHelp');
+$('#btnStats').onclick = () => openStats();
+$('#btnYest').onclick = () => {
+  const y = startFor(TODAY - 1), p = bestPath(y);
+  $('#yest').innerHTML = `<p class="big">${y} <small>to</small> ${TARGET}</p><p style="text-align:center">The best solution was <b>${p.length - 1} guesses</b>:</p>
+    <div class="path">${p.map(w => `<span>${w}</span>`).join('')}</div>`;
+  open('#mYest');
+};
+
+function shareText() {
+  const rows = [START, ...game.guesses].map(w => [...w].map((c, i) => c === TARGET[i] ? '🟧' : '⬜').join(''));
+  return `Reddle #${TODAY + 1}\n${START} → ${TARGET}: ${game.guesses.length} guesses (best ${BEST})\n${rows.join('\n')}`;
+}
+function openStats() {
+  const R = $('#result');
+  if (game.done) {
+    R.innerHTML = `<h2>Congratulations!</h2><p class="big">${START} <small>to</small> ${TARGET}</p>
+      <p>You used <b>${game.guesses.length} guesses.</b><br>The best solution was <b>${BEST} guesses.</b></p>
+      <button class="link" id="copy">Copy results</button>`;
+    $('#copy').onclick = () => {
+      const t = shareText();
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied results to clipboard'), () => { prompt('Copy your results:', t); });
+    };
+  } else {
+    R.innerHTML = `<h2>Statistics</h2><p class="big">${START} <small>to</small> ${TARGET}</p>
+      <p>Today's best solution takes <b>${BEST} guesses.</b> Keep climbing!</p>`;
+  }
+  $('#sW').textContent = stats.wins;
+  $('#sA').textContent = (stats.wins ? stats.extra / stats.wins : 0).toFixed(2);
+  $('#sC').textContent = stats.last === TODAY || stats.last === TODAY - 1 ? stats.cur : 0;
+  $('#sB').textContent = stats.best;
+  const max = Math.max(1, ...stats.dist), mine = game.done ? Math.min(6, game.guesses.length - BEST) : -1;
+  $('#bars').innerHTML = stats.dist.map((n, i) => `<div class="bar${i === mine ? ' me' : ''}"><i>${i === 6 ? '6+' : i}</i><div><span style="width:${n ? n / max * 100 : 0}%">${n}</span></div></div>`).join('');
+  open('#mStats');
+}
+function tick() {
+  const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), s = Math.max(0, Math.floor((next - now) / 1000));
+  $('#cd').textContent = `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  if (dayIndex(now) !== TODAY) location.reload();
+}
+setInterval(tick, 1000); tick();
+
+render();
+if (!store.get('seenHelp', false)) { store.set('seenHelp', true); open('#mHelp'); }
+else if (game.done) openStats();
+window.__reddle = { DIST, bestPath, START, BEST };
+})();
+</script>
+</body>
+</html>

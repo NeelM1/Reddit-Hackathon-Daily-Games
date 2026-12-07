@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Blend In</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="stage">
+      <header class="top">
+        <h1 class="brand">
+          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c4.4 0 7.5 3.1 7.5 7.3S28.4 19.6 24 19.6s-7.5-3.1-7.5-7.3S19.6 5 24 5Z"/><path d="M14.5 22.5h19c1.6 0 2.8 1.2 2.8 2.8v8.5c0 1-1 1.7-2 1.4l-3.3-1.1V43h-14V34.1L13.7 35.2c-1 .3-2-.4-2-1.4v-8.5c0-1.6 1.2-2.8 2.8-2.8Z"/></svg>
+          <span class="word">blend in</span>
+          <span class="num" id="scene-num"></span>
+        </h1>
+        <nav class="top-actions">
+          <button class="icon-btn" id="btn-boards" title="Leaderboards" aria-label="Leaderboards">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 20h8M9 17h6"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-help" title="How to play" aria-label="How to play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>
+          </button>
+        </nav>
+      </header>
+      <div id="app"><p class="boot">Mixing paint...</p></div>
+    </main>
+
+    <section id="how-to" class="how-to">
+      <h2>How to play</h2>
+      <p class="lede">Every day there's a new photo. Everyone hides in the same one.</p>
+      <h3><span class="tag hider">Hide</span> 4 minutes of preparation</h3>
+      <ol class="steps">
+        <li><b>Move</b> You hide as Snoo, Reddit's 3D base avatar. Drag yourself somewhere, size yourself to the depth and turn to face any way.</li>
+        <li><b>Pose</b> Upright, Starfish, Curl, Sit or Lean. Curl up small to pass as a rock or a bag.</li>
+        <li><b>Paint</b> Pick up colours straight off the photo with the dropper, tune them with hue, saturation and value, and paint over yourself. Save colours to your theme.</li>
+        <li><b>Finish</b> Metallic for shiny surfaces, Roughness for gritty ones.</li>
+        <li><b>Lock in</b> When the clock runs out you're stuck where you are.</li>
+      </ol>
+      <h3><span class="tag hunter">Find</span> three hides, one minute each</h3>
+      <ol class="steps">
+        <li><b>Pick a hide</b> Once you're hidden you're dealt three other Redditors' hides. The clock starts when you open one.</li>
+        <li><b>Tap to find them</b> Each tap fires a small spread, with a short pump between taps. Pinch or scroll to zoom, drag to look around.</li>
+        <li><b>Three more</b> Finished all three? Ask for three more until you've looked for everyone.</li>
+      </ol>
+      <h3>Top 3</h3>
+      <p>The top 3 of the day are the hides that got found the least: the biggest share of finders ran out of time on them. Ties go to whoever took longer to find.</p>
+      <footer class="foot">A new scene goes up every 12 hours and stays open for 24. Photos: CC0 from Poly Haven.</footer>
+    </section>
+
+    <div id="modal-root"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

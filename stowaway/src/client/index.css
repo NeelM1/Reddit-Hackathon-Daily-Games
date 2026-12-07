@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+@import '@fontsource/fraunces/500.css';
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/fraunces/400-italic.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --color-cream: #f7f5ee;
+  --color-panel: #eae5d9;
+  --color-slot: #ddd7c8;
+  --color-slot-deep: #d2cbba;
+  --color-ink: #2c2a26;
+  --color-ink-soft: #6b665d;
+  --color-ink-faint: #a29c90;
+  --color-forest: #2f6b4f;
+  --color-forest-soft: #dbe7df;
+  --color-brick: #b4533c;
+  --color-brick-soft: #f3ddd5;
+  --color-leather: #8a5a3c;
+  --color-stitch: #c9bfa9;
+
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --animate-shake: shake 0.32s ease-in-out;
+  --animate-pop: pop 0.22s ease-out;
+  --animate-rise: rise 0.35s ease-out both;
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-4px);
+    }
+    75% {
+      transform: translateX(4px);
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.92);
+    }
+    60% {
+      transform: scale(1.04);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Subtle paper grain so the cream isn't flat. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(44, 42, 38, 0.05) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.label-caps {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.no-touch {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tray-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-forest) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,18 @@
+export const keys = {
+  promptId: 'cf:prompt-id',
+  prompt: (id: string) => `cf:prompt:${id}`,
+  rounds: 'cf:rounds',
+  guesses: (id: string) => `cf:guesses:${id}`,
+  crowd: (id: string) => `cf:crowd:${id}`,
+  calls: (id: string) => `cf:calls:${id}`,
+  stats: (id: string) => `cf:stats:${id}`,
+  post: (postId: string) => `cf:post:${postId}`,
+  postKind: (postId: string) => `cf:post-kind:${postId}`,
+  leaderboard: 'cf:leaderboard',
+  psychics: 'cf:psychics',
+  draft: (username: string) => `cf:draft:${username}`,
+  dailies: 'cf:dailies',
+  dailyPosts: 'cf:daily-posts',
+  dailyDone: (day: string) => `cf:daily-done:${day}`,
+  streaks: 'cf:streaks',
+};

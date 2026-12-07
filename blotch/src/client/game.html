@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Blotch</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="stage">
+      <header class="top">
+        <h1 class="brand">
+          <svg class="blot" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c5 0 6 5 10 6s9-2 10 3-4 6-3 10 5 7 2 11-7 0-10 3-2 8-8 8-5-6-9-7-9 3-11-2 3-6 2-10-5-6-3-10 7-1 9-5 6-7 11-7Z" fill="currentColor"/><circle cx="43" cy="40" r="3" fill="currentColor"/><circle cx="5" cy="9" r="2" fill="currentColor"/></svg>
+          <span class="word">blotch</span>
+          <span class="day" id="day-num"></span>
+        </h1>
+        <nav class="top-actions">
+          <button class="icon-btn" id="btn-gallery" title="Your gallery" aria-label="Your gallery">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-winners" title="Latest winners" aria-label="Latest winners">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 20h8M9 17h6"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-help" title="How to play" aria-label="How to play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>
+          </button>
+        </nav>
+      </header>
+      <div id="app"><p class="boot">Uncapping the ink…</p></div>
+      <a class="scroll-cue" href="#how-to">How to play ↓</a>
+    </main>
+
+    <section id="how-to" class="how-to">
+      <h2>How to play</h2>
+      <p class="lede">
+        Every Blotch gives everyone the same three squiggles: a <span class="c0">pink</span>, a
+        <span class="c1">blue</span> and an <span class="c2">orange</span> one. Make them into a picture.
+      </p>
+      <ol class="steps">
+        <li><b>Arrange</b> Drag the squiggles around and spin them with the knob.</li>
+        <li><b>Draw</b> Ink around, through and between them.</li>
+        <li><b>Name it</b> Give your picture a title.</li>
+        <li><b>Vote</b> Tap your favourite of three random pictures.</li>
+        <li><b>Share it</b> Post it in the comments.</li>
+        <li><b>Come back tomorrow</b> See where yours ranked once it closes.</li>
+      </ol>
+      <h3>The rules</h3>
+      <ul class="rules">
+        <li><b>Limited ink</b> Keep an eye on the pot.</li>
+        <li><b>No undo</b> Every line stays.</li>
+        <li><b>One entry a day</b> Doodle more in your sketchbook, just for you.</li>
+        <li><b>Keep it friendly</b> Subreddit rules apply. Pictures with enough reports leave the vote.</li>
+      </ul>
+      <h3>How ranking works</h3>
+      <p>Each time your picture lands on a ballot it either gets picked or it doesn't. When a Blotch closes, its pictures are ranked by how often they were picked, and you get points to match.</p>
+      <footer class="foot">A new Blotch goes up every day. Each one is open for 24 hours.</footer>
+    </section>
+
+    <div id="modal-root"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

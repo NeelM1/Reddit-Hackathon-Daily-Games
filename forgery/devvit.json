@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "forgerydaily",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": { "entry": "splash.html", "height": "tall" },
+      "game": { "entry": "game.html" }
+    }
+  },
+  "server": { "dir": "dist/server", "entry": "index.cjs" },
+  "permissions": {
+    "redis": true,
+    "reddit": { "enable": true, "asUser": ["SUBMIT_COMMENT"] }
+  },
+  "scheduler": {
+    "tasks": {
+      "new-case": { "endpoint": "/internal/scheduler/new-case", "cron": "3 5 * * *" }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Forgery: open the next case now",
+        "description": "Posts the next numbered case right away. One is also posted automatically every day at 05:03 UTC.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-next"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onAppUpgrade": "/internal/triggers/on-app-upgrade"
+  },
+  "scripts": { "dev": "vite build --watch", "build": "vite build" },
+  "dev": { "subreddit": "forgerydaily_dev" }
+}
